@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitajte Čedu</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f7f7;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0077b6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+    main {
+      max-width: 700px;
+      margin: 30px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #023e8a;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input, textarea, button {
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #0096c7;
+    }
+    .question {
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+      margin-top: 15px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #777;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Pitajte Čedu
+  </header>
+  <main>
+    <h2>Postavite pitanje – Čeda odgovara!</h2>
+    <form id="questionForm">
+      <input type="text" id="name" placeholder="Vaše ime (opciono)" />
+      <textarea id="question" rows="4" placeholder="Vaše pitanje..." required></textarea>
+      <button type="submit">Pošalji pitanje</button>
+    </form><div id="questionsList"></div>
+
+  </main>
+  <footer>
+    © 2025 Čeda – Pametno, ali opušteno.
+  </footer>  <script>
+    const form = document.getElementById('questionForm');
+    const list = document.getElementById('questionsList');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim() || 'Anonimni';
+      const question = document.getElementById('question').value.trim();
+
+      if (!question) return;
+
+      const questionDiv = document.createElement('div');
+      questionDiv.classList.add('question');
+      questionDiv.innerHTML = <strong>${name} pita:</strong><br>${question}<br><em>Čeda kaže:</em> Hvala na pitanju! Odgovor stiže uskoro.;
+
+      list.prepend(questionDiv);
+      form.reset();
+    });
+  </script></body>
+</html>
